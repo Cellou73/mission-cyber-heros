@@ -1,62 +1,58 @@
 <!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Étape 5 — Mission Secrète</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body class="dark">
-  <header class="progress">
-    <div class="progress-bar">
-      <div class="progress-fill" style="width:50%"></div>
-    </div>
-    <div class="progress-text">Étape 5 / 10</div>
-  </header>
-
-  <main class="card">
-    <h2>Étape 5</h2>
-    <p>Bravo d'être arrivé ici. Cette étape nécessite d'avoir complété l'étape précédente.</p>
-    <p class="mission">Message de mission : résous l'énigme ou scanne le QR suivant pour avancer.</p>
-
-    <div class="controls">
-      <button id="unlockBtn" class="btn">Valider cette étape</button>
-      <a id="nextLink" class="btn ghost locked" href="stage6.html" aria-disabled="true">Aller à l'étape suivante</a>
-    </div>
-  </main>
-
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Étape 5 — Mission Secrète</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="progress">
+  <div class="progress-bar"><div class="progress-fill" style="width:50%</div></div>
+  <div class="progress-text">Étape 5 / 10</div>
+</header>
+<main class="card">
+  <h2>Étape 5</h2>
+  <p class="mission">Trouve le mot secret sur le QR code 5 et saisis-le ci-dessous pour valider.</p>
+  <div class="controls">
+    <input id="pwd" placeholder="Entrez le mot secret" autocomplete="off" />
+    <button id="checkBtn" class="btn">Vérifier</button>
+    <a id="nextLink" class="btn ghost locked" href="stage6.html" aria-disabled="true">Aller à l'étape suivante</a>
+  </div>
+  <p class="note">Si tu ne veux pas imprimer, ouvre <code>qrstage5.html</code> (hébergé sur le site) pour voir le mot.</p>
+</main>
 <script src="script.js"></script>
 <script>
-(function() {
+(function(){
   const stage = 5;
-  const prevKey = 'unlocked_stage_' + (stage - 1);
+  const secret = "espion";
+  const prevKey = 'unlocked_stage_' + (stage-1);
   const thisKey = 'unlocked_stage_' + stage;
   const startKey = 'mission_start_time';
   const nextLink = document.getElementById('nextLink');
-
-  if (stage > 1 && !localStorage.getItem(prevKey)) {
-    alert("Accès non autorisé — commence par l'étape précédente.");
+  const checkBtn = document.getElementById('checkBtn');
+  const pwd = document.getElementById('pwd');
+  if(stage > 1 && !localStorage.getItem(prevKey)) {
+    alert('Accès non autorisé — commence par l\'étape précédente.');
     window.location = 'index.html';
   }
-
-  if (stage === 1 && !localStorage.getItem(startKey)) {
+  if(stage === 1 && !localStorage.getItem(startKey)) {
     localStorage.setItem(startKey, Date.now());
   }
-
-  if (localStorage.getItem(thisKey)) {
+  if(localStorage.getItem(thisKey)){
     nextLink.classList.remove('locked');
     nextLink.removeAttribute('aria-disabled');
   }
-
-  document.getElementById('unlockBtn').addEventListener('click', function() {
-    localStorage.setItem(thisKey, '1');
-    nextLink.classList.remove('locked');
-    nextLink.removeAttribute('aria-disabled');
-    alert('Étape ' + stage + ' validée !');
+  checkBtn.addEventListener('click', function(){
+    const val = pwd.value.trim().toLowerCase();
+    if(!val){ alert('Entre le mot trouvé sur le QR.'); return; }
+    if(val === secret.toLowerCase()){
+      localStorage.setItem(thisKey, '1');
+      nextLink.classList.remove('locked');
+      nextLink.removeAttribute('aria-disabled');
+      alert('Mot correct — étape validée !');
+    } else {
+      alert('Mot incorrect — cherche le bon mot sur le QR.');
+    }
   });
-
-  nextLink.addEventListener('click', function(e) {
-    if (localStorage.getItem(thisKey)) return;
+  nextLink.addEventListener('click', function(e){
+    if(localStorage.getItem(thisKey)) return;
     e.preventDefault();
     alert('Tu dois valider cette étape avant de continuer.');
   });
