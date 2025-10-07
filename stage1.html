@@ -9,7 +9,7 @@
 <body class="dark">
   <header class="progress">
     <div class="progress-bar">
-      <div class="progress-fill" style="width: 10%"></div>
+      <div class="progress-fill" style="width:10%"></div>
     </div>
     <div class="progress-text">Étape 1 / 10</div>
   </header>
@@ -21,41 +21,46 @@
 
     <div class="controls">
       <button id="unlockBtn" class="btn">Valider cette étape</button>
-      <a id="nextLink" class="btn ghost" href="stage2.html">Aller à l'étape suivante</a>
+      <a id="nextLink" class="btn ghost locked" href="stage2.html" aria-disabled="true">Aller à l'étape suivante</a>
     </div>
-
-    <p class="note">QR code pour cette étape : <code>stage1.html</code></p>
   </main>
 
 <script src="script.js"></script>
 <script>
-(function(){{
+(function() {
   const stage = 1;
-  const prevKey = 'unlocked_stage_' + (stage-1);
+  const prevKey = 'unlocked_stage_' + (stage - 1);
   const thisKey = 'unlocked_stage_' + stage;
   const startKey = 'mission_start_time';
-  if(stage > 1) {{
-    if(!localStorage.getItem(prevKey)) {{
-      alert('Accès non autorisé — commence par l\'étape précédente.');
-      window.location = 'index.html';
-    }}
-  }}
-  if(stage === 1 && !localStorage.getItem(startKey)) {{
+  const nextLink = document.getElementById('nextLink');
+
+  if (stage > 1 && !localStorage.getItem(prevKey)) {
+    alert("Accès non autorisé — commence par l'étape précédente.");
+    window.location = 'index.html';
+  }
+
+  if (stage === 1 && !localStorage.getItem(startKey)) {
     localStorage.setItem(startKey, Date.now());
-  }}
+  }
 
-  document.getElementById('unlockBtn').addEventListener('click', function(){{
+  if (localStorage.getItem(thisKey)) {
+    nextLink.classList.remove('locked');
+    nextLink.removeAttribute('aria-disabled');
+  }
+
+  document.getElementById('unlockBtn').addEventListener('click', function() {
     localStorage.setItem(thisKey, '1');
+    nextLink.classList.remove('locked');
+    nextLink.removeAttribute('aria-disabled');
     alert('Étape ' + stage + ' validée !');
-  }});
+  });
 
-  document.getElementById('nextLink').addEventListener('click', function(e){{
-    if(!localStorage.getItem(thisKey)) {{
-      e.preventDefault();
-      alert('Tu dois d\'abord valider cette étape (appuie sur "Valider cette étape").');
-    }}
-  }});
-}})();
+  nextLink.addEventListener('click', function(e) {
+    if (localStorage.getItem(thisKey)) return;
+    e.preventDefault();
+    alert('Tu dois valider cette étape avant de continuer.');
+  });
+})();
 </script>
 </body>
 </html>
