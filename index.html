@@ -1,26 +1,22 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Mission Cyber-Héros - Démarrer</title>
-<style>
-body{font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;background:#0ea5e9;color:#fff}
-.card{background:rgba(0,0,0,0.25);padding:30px;border-radius:12px;text-align:center}
-button{padding:12px 18px;border:none;border-radius:8px;background:#facc15;color:#000;font-weight:bold;cursor:pointer}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Secrète — Début</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="card">
-<h1>Mission Cyber-Héros</h1>
-<p>Bienvenue ! Clique sur “Démarrer la course” pour commencer.</p>
-<button id="startBtn">Démarrer la course</button>
-</div>
-<script>
-document.getElementById('startBtn').addEventListener('click',()=>{
-    localStorage.setItem('start_time',Date.now());
-    location.href='stage1.html';
-});
-</script>
+<body class="dark">
+  <main class="card center">
+    <h1>Mission Secrète</h1>
+    <p class="lead">Bienvenue agent. Ton parcours contient <strong>10 étapes</strong>.</p>
+    <p>Tu dois scanner chaque QR code (ou ouvrir chaque page dans l'ordre). Impossible d'accéder à une étape sans avoir validé la précédente.</p>
+    <div class="controls">
+      <button id="startBtn" class="btn">Démarrer la mission</button>
+      <a href="README.md" class="link">Voir le README</a>
+    </div>
+    <p class="note">Les QR codes actuels pointent vers <code>stage1.html</code>, <code>stage2.html</code>, … <code>finish.html</code>.</p>
+  </main>
+<script src="script.js"></script>
 </body>
 </html>

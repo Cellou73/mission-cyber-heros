@@ -1,20 +1,61 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Stage 2</title>
-<style>
-body{font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;background:#0ea5e9;color:#fff}
-.card{background:rgba(0,0,0,0.25);padding:30px;border-radius:12px;text-align:center}
-button{padding:12px 18px;border:none;border-radius:8px;background:#facc15;color:#000;font-weight:bold;cursor:pointer}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Étape 2 — Mission Secrète</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="card">
-<h1>Stage 2</h1>
-<p>Bravo ! Passe au stage suivant.</p>
-<button onclick="location.href='stage3.html'">Étape suivante</button>
-</div>
+<body class="dark">
+  <header class="progress">
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: 20%"></div>
+    </div>
+    <div class="progress-text">Étape 2 / 10</div>
+  </header>
+
+  <main class="card">
+    <h2>Étape 2</h2>
+    <p>Bravo d'être arrivé ici. Cette étape nécessite d'avoir complété l'étape précédente.</p>
+    <p class="mission">Message de mission : résous l'énigme ou scanne le QR suivant pour avancer.</p>
+
+    <div class="controls">
+      <button id="unlockBtn" class="btn">Valider cette étape</button>
+      <a id="nextLink" class="btn ghost" href="stage3.html">Aller à l'étape suivante</a>
+    </div>
+
+    <p class="note">QR code pour cette étape : <code>stage2.html</code></p>
+  </main>
+
+<script src="script.js"></script>
+<script>
+(function(){{
+  const stage = 2;
+  const prevKey = 'unlocked_stage_' + (stage-1);
+  const thisKey = 'unlocked_stage_' + stage;
+  const startKey = 'mission_start_time';
+  if(stage > 1) {{
+    if(!localStorage.getItem(prevKey)) {{
+      alert('Accès non autorisé — commence par l\'étape précédente.');
+      window.location = 'index.html';
+    }}
+  }}
+  if(stage === 1 && !localStorage.getItem(startKey)) {{
+    localStorage.setItem(startKey, Date.now());
+  }}
+
+  document.getElementById('unlockBtn').addEventListener('click', function(){{
+    localStorage.setItem(thisKey, '1');
+    alert('Étape ' + stage + ' validée !');
+  }});
+
+  document.getElementById('nextLink').addEventListener('click', function(e){{
+    if(!localStorage.getItem(thisKey)) {{
+      e.preventDefault();
+      alert('Tu dois d\'abord valider cette étape (appuie sur "Valider cette étape").');
+    }}
+  }});
+}})();
+</script>
 </body>
 </html>
