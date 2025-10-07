@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mission Terminée</title>
+<style>
+body{font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;background:#0ea5e9;color:#fff}
+.card{background:rgba(0,0,0,0.25);padding:30px;border-radius:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Félicitations !</h1>
+<p>Tu as terminé la course.</p>
+<p id="time"></p>
+</div>
+<script>
+let start = localStorage.getItem('start_time');
+if(start){
+    let diff = Math.floor((Date.now()-start)/1000);
+    let min = Math.floor(diff/60);
+    let sec = diff%60;
+    document.getElementById('time').innerText = 'Temps total : '+min+' min '+sec+' s';
+} else {
+    document.getElementById('time').innerText = 'Démarre la course depuis le début.';
+}
+</script>
+</body>
+</html>
